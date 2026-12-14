@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sebastian Fernandez Santolalla | Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    
+
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
@@ -27,14 +28,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
-    .project {
-      margin-bottom: 40px;
-      padding: 20px;
-      border-radius: 10px;
-      background-color: #f1f5f9;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); 
-    }
-
     h1 {
       font-size: 2rem;
       margin-bottom: 10px;
@@ -49,6 +42,10 @@
 
     .project {
       margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f1f5f9;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .project-title {
@@ -57,12 +54,44 @@
       margin-bottom: 5px;
     }
 
+    .project img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      font-size: 0.9rem;
+      color: #555;
+      text-align: center;
+      margin-top: 5px;
+    }
+
     .project a {
       text-decoration: none;
       color: #007acc;
     }
 
     .project a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 40px;
+      color: #333;
+    }
+
+    .coursework li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .coursework a {
+      text-decoration: none;
+      color: #007acc;
+    }
+
+    .coursework a:hover {
       text-decoration: underline;
     }
 
@@ -79,71 +108,137 @@
     <h1>Sebastian Fernandez Santolalla</h1>
     <p class="subtitle">Economics & Data Portfolio | Risk, Modeling, and Analytics</p>
 
+    <!--
+      =====================================================================
+      HOW TO ADD A PROJECT
+      Projects show on the page in the same order they appear in this file,
+      so the newest project goes FIRST, right below this comment.
+
+      1. Copy the template below (everything from <div class="project"> to </div>).
+      2. Paste it directly under this comment box, above the current newest project.
+      3. Replace the CAPITALIZED parts.
+         - File names must match exactly (capital letters count).
+         - Write each space in a file name as %20,
+           e.g. "Macro Project Final.pdf" becomes "Macro%20Project%20Final.pdf".
+         - No chart? Delete the whole <figure> ... </figure> part.
+
+      <div class="project">
+        <div class="project-title">PROJECT TITLE</div>
+        <p>ONE OR TWO SENTENCES: THE QUESTION, THE DATA, THE METHOD, THE RESULT.</p>
+        <figure>
+          <img src="IMAGE-FILE.png" alt="WHAT THE CHART SHOWS">
+          <figcaption>THE ONE THING THE READER SHOULD TAKE AWAY</figcaption>
+        </figure>
+        <a href="FILE-NAME.ipynb" target="_blank">View notebook</a>
+      </div>
+      =====================================================================
+    -->
+
+    <!-- ===== PROJECT: AML Transaction Monitoring (Oct 2026) ===== -->
+    <div class="project">
+      <div class="project-title">🔍 AML Transaction Monitoring in MySQL</div>
+      <p>
+        Five rule-based fraud detection rules written as SQL queries (CTEs, window functions, conditional aggregation)
+        on 10,000 synthetic transactions, each measured on precision and recall against the fraud label.
+        Combined, the rules caught 491 of 500 fraud transactions (98.2% recall) at 99.6% precision.
+        Findings visualized in a Power BI dashboard.
+      </p>
+      <a href="https://github.com/Santolalla18/AML-fraud-detection-using-MySQL" target="_blank">View project on GitHub</a>
+    </div>
+
+    <!-- ===== PROJECT: Google Play App Installs (Oct 2026) ===== -->
+    <div class="project">
+      <div class="project-title">📱 What Drives Google Play App Installs?</div>
+      <p>
+        Regression analysis of 8,195 Google Play apps in Python (pandas, statsmodels), comparing nested OLS models
+        on log installs. App category and whether an app is free or paid explain far more than its rating or price:
+        adjusted R² rose from 0.010 (rating + price) to 0.167 (rating + free/paid + category). Work in progress.
+      </p>
+      <a href="https://github.com/Santolalla18/Determining-main-drivers-for-higher-installing-rates" target="_blank">View project on GitHub</a>
+    </div>
+
+    <!-- ===== PROJECT: CAPM Model ===== -->
     <div class="project">
       <div class="project-title">📊 CAPM Model: Pfizer vs. S&P 500</div>
       <figure>
-        <img src="capmplot.svg" alt="CAPM: Asset Return vs Total Market Return " width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          Regression ran showed a negative alpha, meaning that the investment has underperformed compared to SML 
+        <img src="capmplot.svg" alt="CAPM: Asset Return vs Total Market Return" width="100%">
+        <figcaption>
+          Regression ran showed a negative alpha, meaning that the investment has underperformed compared to SML
         </figcaption>
-      </figure>  
+      </figure>
       <a href="CAPM%20PFE%20vs%20Market%20without%20returns.r" target="_blank">View R script</a>
     </div>
 
+    <!-- ===== PROJECT: Monte Carlo Simulation ===== -->
     <div class="project">
       <div class="project-title">📈 Monte Carlo Simulation for Healthcare Stocks</div>
       <p><strong>Distribution of Simulated Portfolio Returns</strong></p>
       <figure>
         <img src="histograms.png" alt="Logarithmic Returns Histograms" width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          This section explores the benefits of using logarithmic returns in normalizing time series data for 
+        <figcaption>
+          This section explores the benefits of using logarithmic returns in normalizing time series data for
           analyzing Abbott Laboratories (Abbott), Pfizer Inc. (Pfizer), and Johnson & Johnson (J&J) stocks.
         </figcaption>
-      </figure>  
+      </figure>
       <p><strong>Normalized Price Paths of Healthcare Stocks</strong></p>
       <figure>
-        <img src="normalizedpricepaths.png" alt="Logarithmic Returns Histograms" width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          Each stock's daily adjusted closing prices were divided by the initial price to normalize the data. 
+        <img src="normalizedpricepaths.png" alt="Normalized Price Paths of Healthcare Stocks" width="100%">
+        <figcaption>
+          Each stock's daily adjusted closing prices were divided by the initial price to normalize the data.
           The normalized stock prices were plotted to visualize their performance relative to their initial values
         </figcaption>
       </figure>
       <p><strong>Sharpe Ratio Distribution</strong></p>
       <figure>
         <img src="sharperatio.png" alt="Sharpe Ratio" width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          Random weights are assigned to each stock in the portfolio, meaning random weights are initialized to 
+        <figcaption>
+          Random weights are assigned to each stock in the portfolio, meaning random weights are initialized to
           distribute investment across the three stocks without any predetermined bias.
-          Normalizing Weights to Sum to 1.0. Weights are rebalanced to ensure they sum up to 1.0, representing a fully invested portfolio. 
-          Expected Portfolio Return and Volatility. Calculate the expected portfolio return based on the mean log returns and assigned 
-          weights as well as determining the expected volatility of the portfolio using the covariance matrix and assigned weights. 
+          Normalizing Weights to Sum to 1.0. Weights are rebalanced to ensure they sum up to 1.0, representing a fully invested portfolio.
+          Expected Portfolio Return and Volatility. Calculate the expected portfolio return based on the mean log returns and assigned
+          weights as well as determining the expected volatility of the portfolio using the covariance matrix and assigned weights.
           The Sharpe ratio quantifies the portfolio's performance relative to its risk. A higher ratio indicates better risk-adjusted returns.
         </figcaption>
       </figure>
-      <a href="final%20version%20MonteCarloProject.ipynb" target="_blank">View Jupyter Notebook</a>
+      <a href="final%20version%20MonteCarloProject.ipynb" target="_blank">View Jupyter Notebook</a> •
+      <a href="Healthcare%20Stocks%20Underperformance%20Analysis.docx" target="_blank">Read full write-up</a>
     </div>
 
+    <!-- ===== PROJECT: VAR Model ===== -->
     <div class="project">
       <div class="project-title">🏠 VAR Model: Housing Starts & Unemployment</div>
       <p><strong>Time Series Variables</strong></p>
       <figure>
         <img src="timeseriesvariables.svg" alt="Time Series Variables" width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          Creating the VAR (Vector Auto-Regressive) Model 
+        <figcaption>
+          Creating the VAR (Vector Auto-Regressive) Model
         </figcaption>
       </figure>
       <p><strong>Multivariate Series Forecast</strong></p>
       <figure>
         <img src="forecastsofseries.svg" alt="Forecasts of Series" width="100%">
-        <figcaption style="font-size: 0.9rem; color: #555; text-align: center; margin-top: 5px;">
-          Forecast COMP, STARTS, and UNEM 24 periods ahead with optimal lag order 2. 
+        <figcaption>
+          Forecast COMP, STARTS, and UNEM 24 periods ahead with optimal lag order 2.
         </figcaption>
       </figure>
-      <a href="Temp.R.Econometrics1.R" target="_blank">View R script</a>
+      <a href="TIME%20SERIES%20ECONOMETRICS%20PROJECT%201%201-5.r" target="_blank">View R script</a>
     </div>
 
+    <!-- ===== COURSEWORK (smaller links, not full project cards) ===== -->
+    <h2>Coursework</h2>
+    <ul class="coursework">
+      <li>
+        <a href="Forecasting%20Evaluation%20and%20Cross%20Validation.pdf" target="_blank">Forecast Evaluation and Cross-Validation</a>:
+        ARIMA vs. quadratic trend models, compared with expanding and rolling windows and Diebold-Mariano tests
+      </li>
+      <li>
+        <a href="Macro%20Project%20Final.pdf" target="_blank">Intermediate Macroeconomics Project</a>:
+        U.S. growth accounting and the Solow model (Spring 2024)
+      </li>
+    </ul>
+
     <footer>
-      © 2025 Sebastian Fernandez Santolalla • <a href="mailto:slawz_1802@outlook.com">Contact</a>
+      © 2026 Sebastian Fernandez Santolalla • <a href="mailto:slawz_1802@outlook.com">Contact</a>
     </footer>
   </div>
 </body>
